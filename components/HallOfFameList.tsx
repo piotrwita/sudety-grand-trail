@@ -41,10 +41,10 @@ const mockCompletions = [
     name: 'Iwona Burczak',
     nickname: 'Góry Stan Umysłu',
     startDate: '2026-08-31',
-    endDate: '2025-09-24',
+    endDate: '2026-09-24',
     days: 25,
     type: 'Grupa',
-    photo: '/images/conqueror1.jpg',
+    photo: '/images/conqueror2.jpg',
     isFirstCompleter: false,
     achievements: ['Górska drużyna', 'Wytrwały wędrowiec', 'Zdobywca Sudetów'],
     hasStoryPage: false,
@@ -55,7 +55,7 @@ const mockCompletions = [
     name: 'Adam Polak',
     nickname: 'Góry Stan Umysłu',
     startDate: '2026-08-31',
-    endDate: '2025-09-24',
+    endDate: '2026-09-24',
     days: 25,
     type: 'Grupa',
     photo: '/images/conqueror2.jpg',
@@ -69,23 +69,25 @@ export const HallOfFameList = () => {
   const { t, locale } = useTranslations('hallOfFameList');
   const { t: tGlobal } = useTranslations();
   const router = useRouter();
-  // Always expand the first completer card by default
-  const firstCompleterId = mockCompletions.find(c => c.isFirstCompleter)?.id ?? null;
-  const [selectedCompletion, setSelectedCompletion] = useState<number | null>(
-    firstCompleterId
-  );
   const [sortBy, setSortBy] = useState<'date' | 'time' | 'name'>('date');
 
   const sortedCompletions = [...mockCompletions].sort((a, b) => {
     switch (sortBy) {
       case 'time':
-        return a.days - b.days;
+        return (
+          a.days - b.days ||
+          new Date(b.endDate).getTime() -
+            new Date(a.endDate).getTime()
+        );
+  
       case 'name':
-        return a.name.localeCompare(b.name);
+        return a.name.localeCompare(b.name, locale);
+  
       case 'date':
       default:
         return (
-          new Date(a.startDate).getTime() - new Date(b.startDate).getTime()
+          new Date(b.endDate).getTime() -
+          new Date(a.endDate).getTime()
         );
     }
   });
@@ -179,35 +181,21 @@ export const HallOfFameList = () => {
                 ease: 'easeOut',
               }}
               whileHover={{ y: -5, scale: 1.02 }}
-              onClick={(e) => {
-                // Sprawdź czy kliknięto w przycisk "Przeczytaj moją relację"
-                const target = e.target as HTMLElement;
-                if (target.closest('[data-story-link]')) {
-                  return; // Nie zwijaj kafelka jeśli kliknięto w link do relacji
-                }
-                // Kafelek pierwszego zdobywcy (Zdobywcy Korony Sudetów) zawsze pozostaje rozwinięty
-                if (completion.isFirstCompleter) {
-                  return; // Nie pozwól na zwinięcie kafelka pierwszego zdobywcy
-                }
-                setSelectedCompletion(
-                  selectedCompletion === completion.id ? null : completion.id
-                );
-              }}
-              className="group relative cursor-pointer overflow-hidden rounded-2xl border border-gold-200/60 bg-gradient-to-br from-cream via-white to-gold-50/50 p-8 shadow-lg transition-all duration-300 hover:border-gold-300/80 hover:shadow-xl"
+              className="group relative overflow-hidden rounded-2xl border border-gold-200/60 bg-gradient-to-br from-cream via-white to-gold-50/50 p-8 shadow-lg transition-all duration-300 hover:border-gold-300/80 hover:shadow-xl"
             >
-              {/* Rank Badge - nowoczesny styl */}
+              {/* Rank Badge - dynamiczny ranking zależny od sortowania */}
               <div
                 className={`absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-xl font-display text-base font-black shadow-lg ${
-                  completion.rank === 1
+                  index + 1 === 1
                     ? 'bg-gradient-to-br from-gold-400 via-yellow-500 to-gold-600 text-forest-900 ring-2 ring-gold-300/50'
-                    : completion.rank === 2
+                    : index + 1 === 2
                       ? 'bg-gradient-to-br from-gray-300 to-gray-500 text-white ring-2 ring-gray-200/50'
-                      : completion.rank === 3
+                      : index + 1 === 3
                         ? 'bg-gradient-to-br from-amber-600 to-amber-800 text-white ring-2 ring-amber-400/50'
                         : 'bg-gradient-to-br from-gold-400 to-gold-600 text-forest-900 ring-2 ring-gold-300/50'
                 }`}
               >
-                {completion.rank}
+                {index + 1}
               </div>
 
               <div className="flex flex-col items-center space-y-4 sm:flex-row sm:items-start sm:space-x-6 sm:space-y-0">
@@ -339,37 +327,35 @@ export const HallOfFameList = () => {
 
                   {/* Description */}
                   <p className="mb-4 text-sm leading-relaxed text-mountain-600 text-justify italic">
-                    "{t(`${completion.id}.description`)}"
+                    "{t(`mockData.${completion.id}.description`)}"
                   </p>
 
                   {/* Expanded Details */}
-                  {selectedCompletion === completion.id && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      className="mt-4 border-t border-forest-200 pt-4"
-                    >
-                      <div className="grid gap-4 text-sm md:grid-cols-2">
-                        <div>
-                          <span className="font-medium text-mountain-500">
-                            {t('favoriteSection')}:
-                          </span>
-                          <p className="mt-1 text-sm leading-relaxed text-mountain-600 text-justify italic">
-                            {t(`${completion.id}.favoriteSection`)}
-                          </p>
-                        </div>
-                        <div>
-                          <span className="font-medium text-mountain-500">
-                            {t('hardestSection')}:
-                          </span>
-                          <p className="mt-1 text-sm leading-relaxed text-mountain-600 text-justify italic">
-                            {t(`${completion.id}.hardestSection`)}
-                          </p>
-                        </div>
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="mt-4 border-t border-forest-200 pt-4"
+                  >
+                    <div className="grid gap-4 text-sm md:grid-cols-2">
+                      <div>
+                        <span className="font-medium text-mountain-500">
+                          {t('favoriteSection')}:
+                        </span>
+                        <p className="mt-1 text-sm leading-relaxed text-mountain-600 text-justify italic">
+                          {t(`mockData.${completion.id}.favoriteSection`)}
+                        </p>
                       </div>
-                    </motion.div>
-                  )}
+                      <div>
+                        <span className="font-medium text-mountain-500">
+                          {t('hardestSection')}:
+                        </span>
+                        <p className="mt-1 text-sm leading-relaxed text-mountain-600 text-justify italic">
+                          {t(`mockData.${completion.id}.hardestSection`)}
+                        </p>
+                      </div>
+                    </div>
+                  </motion.div>
                 </div>
               </div>
 
