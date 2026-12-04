@@ -18,7 +18,7 @@ const stats = {
   totalCompletions: 3,
   fastestTime: '14 d 20 h',
   firstCompleter: 'Piotr Witaszewski',
-  thisYear: 1,
+  thisYear: 2,
 };
 
 const getStatCards = (t: (key: string) => string) => [
