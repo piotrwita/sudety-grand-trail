@@ -35,6 +35,34 @@ const mockCompletions = [
       'Całodzienna wędrówka grzbietem pasma Ještědsko-Kozákowskiego w deszczu i gęstej mgle.',
     hasStoryPage: true, // tylko ten kafelek ma link do /about
   },
+  {
+    id: 2,
+    rank: 2,
+    name: 'Iwona Burczak',
+    nickname: 'Góry Stan Umysłu',
+    startDate: '2026-08-31',
+    endDate: '2025-09-24',
+    days: 25,
+    type: 'Grupa',
+    photo: '/images/conqueror1.jpg',
+    isFirstCompleter: false,
+    achievements: ['Górska drużyna', 'Wytrwały wędrowiec', 'Zdobywca Sudetów'],
+    hasStoryPage: false,
+  },
+  {
+    id: 3,
+    rank: 3,
+    name: 'Adam Polak',
+    nickname: 'Góry Stan Umysłu',
+    startDate: '2026-08-31',
+    endDate: '2025-09-24',
+    days: 25,
+    type: 'Grupa',
+    photo: '/images/conqueror2.jpg',
+    isFirstCompleter: false,
+    achievements: ['Górska drużyna', 'Wytrwały wędrowiec', 'Zdobywca Sudetów'],
+    hasStoryPage: false,
+  },
 ];
 
 export const HallOfFameList = () => {
@@ -270,6 +298,12 @@ export const HallOfFameList = () => {
                         achievementKey = 'firstCompleter';
                       } else if (achievement === 'Najszybsze przejście' || achievement === 'Fastest Crossing') {
                         achievementKey = 'fastestCrossing';
+                      } else if (achievement === 'Górska drużyna' || achievement === 'Mountain Team') {
+                        achievementKey = 'mountainTeam';
+                      } else if (achievement === 'Wytrwały wędrowiec' || achievement === 'Endurance Hiker') {
+                        achievementKey = 'enduranceHiker';
+                      } else if (achievement === 'Zdobywca Sudetów' || achievement === 'Sudetes Conqueror') {
+                        achievementKey = 'sudetesConqueror';
                       } else {
                         achievementKey = achievement;
                       }
@@ -305,7 +339,7 @@ export const HallOfFameList = () => {
 
                   {/* Description */}
                   <p className="mb-4 text-sm leading-relaxed text-mountain-600 text-justify italic">
-                    "{completion.id === 1 ? t('mockData.description') : completion.description}"
+                    "{t(`${completion.id}.description`)}"
                   </p>
 
                   {/* Expanded Details */}
@@ -322,7 +356,7 @@ export const HallOfFameList = () => {
                             {t('favoriteSection')}:
                           </span>
                           <p className="mt-1 text-sm leading-relaxed text-mountain-600 text-justify italic">
-                            {completion.id === 1 ? t('mockData.favoriteSection') : completion.favoriteSection}
+                            {t(`${completion.id}.favoriteSection`)}
                           </p>
                         </div>
                         <div>
@@ -330,7 +364,7 @@ export const HallOfFameList = () => {
                             {t('hardestSection')}:
                           </span>
                           <p className="mt-1 text-sm leading-relaxed text-mountain-600 text-justify italic">
-                            {completion.id === 1 ? t('mockData.hardestSection') : completion.hardestSection}
+                            {t(`${completion.id}.hardestSection`)}
                           </p>
                         </div>
                       </div>

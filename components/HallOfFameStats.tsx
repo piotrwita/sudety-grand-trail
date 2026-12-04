@@ -15,10 +15,10 @@ import { useTranslations } from '@/lib/i18n-utils';
 
 // Mock data - później będzie z API/bazy danych
 const stats = {
-  totalCompletions: 1,
+  totalCompletions: 3,
   fastestTime: '14 d 20 h',
   firstCompleter: 'Piotr Witaszewski',
-  thisYear: 1,
+  thisYear: 2,
 };
 
 const getStatCards = (t: (key: string) => string) => [

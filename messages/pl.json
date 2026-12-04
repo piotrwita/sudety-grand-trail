@@ -1100,7 +1100,7 @@
     },
     "thisYear": {
       "title": "W Tym Roku",
-      "description": "Przejścia w 2025 roku"
+      "description": "Przejścia w 2026 roku"
     },
     "first": {
       "title": "Pierwszy Zdobywca",
@@ -1125,7 +1125,12 @@
     "type": "Typ",
     "achievements": {
       "firstCompleter": "Pierwszy zdobywca",
-      "fastestCrossing": "Najszybsze przejście"
+      "fastestCrossing": "Najszybsze przejście",
+      "enduranceHiker": "Wytrwały wędrowiec",
+      "mountainTeam": "Górska drużyna",
+      "25DaysOnTrail": "25 dni na szlaku",
+      "weatherResistant": "Niestraszna pogoda",
+      "sudetesConqueror": "Zdobywca Sudetów"
     },
     "favoriteSection": "Ulubiony odcinek",
     "hardestSection": "Najtrudniejszy moment",
@@ -1136,9 +1141,21 @@
       "submit": "Zgłoś Przejście"
     },
     "mockData": {
-      "description": "Przejście całych Sudetów było intensywną i piękną przygodą, która zmieniła mnie w sposób, który ciężko w pełni opisać słowami. Każdego dnia budziłem się o trzeciej, gdy jeszcze ciemność otulała góry, a ja pakowałem plecak i ruszałem w nieznane. Te piętnaście dni to była prawdziwa szkoła życia. Od momentów absolutnego zachwytu, gdy słońce wschodziło nad mglistymi dolinami i czułem się jakby dotykał nieba, po chwile najgłębszego zmęczenia, gdy przemoczony deszczem i zmarznięty szedłem godzinami w gęstej mgle, nie widząc niczego poza kolejnym krokiem. Każdy dzień oferował nowe wyzwania i krajobrazy - od najwyższego szczytu Śnieżki, przez skalne labirynty Szczelińca, po mistyczną Ślężę na finiszu. To była podróż przez trzy kraje, przez setki kilometrów i tysiące metrów przewyższeń, ale przede wszystkim podróż, dzięki której odkryłem samego siebie, gdzie każdy szczyt uczył pokory, a odkrywanie kolejnego pasma górskiego dawało siłę do dalszego marszu.",
-      "favoriteSection": "Marsz przez Równię pod Śnieżką w Karkonoszach, gdy słońce świeciło, niebo było bezchmurne, a przestrzeń wokół dawała poczucie totalnej wolności.",
-      "hardestSection": "Całodzienna wędrówka grzbietem pasma Ještědsko-Kozákowskiego w deszczu i gęstej mgle."
+      "1": {
+        "description": "Przejście całych Sudetów było intensywną i piękną przygodą, która zmieniła mnie w sposób, który ciężko w pełni opisać słowami. Każdego dnia budziłem się o trzeciej, gdy jeszcze ciemność otulała góry, a ja pakowałem plecak i ruszałem w nieznane. Te piętnaście dni to była prawdziwa szkoła życia. Od momentów absolutnego zachwytu, gdy słońce wschodziło nad mglistymi dolinami i czułem się jakby dotykał nieba, po chwile najgłębszego zmęczenia, gdy przemoczony deszczem i zmarznięty szedłem godzinami w gęstej mgle, nie widząc niczego poza kolejnym krokiem. Każdy dzień oferował nowe wyzwania i krajobrazy - od najwyższego szczytu Śnieżki, przez skalne labirynty Szczelińca, po mistyczną Ślężę na finiszu. To była podróż przez trzy kraje, przez setki kilometrów i tysiące metrów przewyższeń, ale przede wszystkim podróż, dzięki której odkryłem samego siebie, gdzie każdy szczyt uczył pokory, a odkrywanie kolejnego pasma górskiego dawało siłę do dalszego marszu.",
+        "favoriteSection": "Marsz przez Równię pod Śnieżką w Karkonoszach, gdy słońce świeciło, niebo było bezchmurne, a przestrzeń wokół dawała poczucie totalnej wolności.",
+        "hardestSection": "Całodzienna wędrówka grzbietem pasma Ještědsko-Kozákowskiego w deszczu i gęstej mgle."
+      },
+      "2": {
+        "description": "25 dni marszu przez całe Sudety było wyjątkową okazją do ponownego odkrycia miejsc już dobrze znanych, a także poznania zupełnie nowych szlaków i zakątków gór. Ta wędrówka pokazała jak niezwykle różnorodny potrafi być sudecki krajobraz. Od kolejnych pasm górskich, przez rozległe pola i łąki aż po otwarte przestrzenie, z których na horyzoncie wyłaniają się następne góry, stające się kolejnym celem wędrówki. Każdy dzień przynosił inne widoki i doświadczenia, a pokonywanie kolejnych kilometrów pozwalało coraz bardziej doceniać różnorodność całego szlaku. Szczególne miejsce w pamięci pozostały jednak chwile, gdy po wielu godzinach marszu można było zatrzymać się i po prostu chłonąć otaczającą przestrzeń. To właśnie takie momenty sprawiły, że przejście Sudetów stało się czymś więcej niż tylko pokonaniem długiej trasy.",
+        "favoriteSection": "Droga wśród pastwisk i pól do miejscowości Rýžoviště, pod wieczór, kiedy po deszczowym i pochmurnym dniu wędrówki wyszło słońce.",
+        "hardestSection": "Podejście na Příčný vrch w deszczu i przy niskiej temperaturze."
+      },
+      "3": {
+        "description": "25 dni wspólnej wędrówki przez Sudety to doświadczenie, które pozwoliło spojrzeć na te góry z zupełnie innej perspektywy. Trasa prowadziła przez dobrze znane miejsca, ale również rejony, które dopiero czekały na odkrycie. Jej wyjątkowość tkwiła przede wszystkim w różnorodności. Górskie pasma przeplatały się z rozległymi polami, łąkami i otwartymi przestrzeniami, a kolejne wzniesienia widoczne na horyzoncie nieustannie wyznaczały kierunek dalszej drogi. W pamięci szczególnie pozostały chwile, w których pogoda potrafiła całkowicie zmienić charakter wędrówki. Po deszczowym i pochmurnym dniu nawet zwykła droga wśród pastwisk nabierała wyjątkowego uroku, gdy pojawiały się pierwsze promienie słońca. Ta wyprawa była nie tylko okazją do poznania Sudetów na nowo, ale również sprawdzianem wytrwałości i przypomnieniem, że piękno gór często odkrywa się właśnie wtedy, gdy droga nie należy do najłatwiejszych.",
+        "favoriteSection": "Droga wśród pastwisk i pól do miejscowości Rýžoviště, pod wieczór, kiedy po deszczowym i pochmurnym dniu wędrówki wyszło słońce.",
+        "hardestSection": "Podejście na Příčný vrch w deszczu i przy niskiej temperaturze."
+      }
     }
   },
   "submissionFormSection": {
