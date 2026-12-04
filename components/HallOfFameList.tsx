@@ -69,7 +69,7 @@ export const HallOfFameList = () => {
   const { t, locale } = useTranslations('hallOfFameList');
   const { t: tGlobal } = useTranslations();
   const router = useRouter();
-  const [sortBy, setSortBy] = useState<'date' | 'time' | 'name'>('date');
+  const [sortBy, setSortBy] = useState<'date' | 'time' | 'name'>('time');
 
   const sortedCompletions = [...mockCompletions].sort((a, b) => {
     switch (sortBy) {
