@@ -1124,8 +1124,13 @@
     "days": "days",
     "type": "Type",
     "achievements": {
-      "firstCompleter": "First Completer",
-      "fastestCrossing": "Fastest Crossing"
+      "firstCompleter": "Pierwszy zdobywca",
+      "fastestCrossing": "Najszybsze przejście",
+      "enduranceHiker": "Wytrwały wędrowiec",
+      "mountainTeam": "Górska drużyna",
+      "25DaysOnTrail": "25 dni na szlaku",
+      "weatherResistant": "Niestraszna pogoda",
+      "sudetesConqueror": "Zdobywca Sudetów"
     },
     "favoriteSection": "Favorite Section",
     "hardestSection": "Hardest Moment",
