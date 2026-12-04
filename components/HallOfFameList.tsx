@@ -58,7 +58,7 @@ const mockCompletions = [
     endDate: '2026-09-24',
     days: 25,
     type: 'Grupa',
-    photo: '/images/conqueror2.jpg',
+    photo: '/images/conqueror1.jpg',
     isFirstCompleter: false,
     achievements: ['Górska drużyna', 'Wytrwały wędrowiec', 'Zdobywca Sudetów'],
     hasStoryPage: false,
@@ -134,16 +134,6 @@ export const HallOfFameList = () => {
           <div className="flex justify-center">
             <div className="flex rounded-xl bg-gold-100 p-1">
               <button
-                onClick={() => setSortBy('date')}
-                className={`rounded-lg px-6 py-2 text-sm font-bold uppercase tracking-wide transition-all ${
-                  sortBy === 'date'
-                    ? 'bg-gold-500 text-forest-900 shadow-vintage'
-                    : 'text-gold-700 hover:bg-gold-200'
-                }`}
-              >
-                {t('sortOptions.date')}
-              </button>
-              <button
                 onClick={() => setSortBy('time')}
                 className={`rounded-lg px-6 py-2 text-sm font-bold uppercase tracking-wide transition-all ${
                   sortBy === 'time'
@@ -152,6 +142,16 @@ export const HallOfFameList = () => {
                 }`}
               >
                 {t('sortOptions.time')}
+              </button>
+              <button
+                onClick={() => setSortBy('date')}
+                className={`rounded-lg px-6 py-2 text-sm font-bold uppercase tracking-wide transition-all ${
+                  sortBy === 'date'
+                    ? 'bg-gold-500 text-forest-900 shadow-vintage'
+                    : 'text-gold-700 hover:bg-gold-200'
+                }`}
+              >
+                {t('sortOptions.date')}
               </button>
               <button
                 onClick={() => setSortBy('name')}
