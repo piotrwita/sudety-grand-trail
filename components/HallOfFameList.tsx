@@ -69,11 +69,6 @@ export const HallOfFameList = () => {
   const { t, locale } = useTranslations('hallOfFameList');
   const { t: tGlobal } = useTranslations();
   const router = useRouter();
-  // Always expand the first completer card by default
-  const firstCompleterId = mockCompletions.find(c => c.isFirstCompleter)?.id ?? null;
-  const [selectedCompletion, setSelectedCompletion] = useState<number | null>(
-    firstCompleterId
-  );
   const [sortBy, setSortBy] = useState<'date' | 'time' | 'name'>('date');
 
   const sortedCompletions = [...mockCompletions].sort((a, b) => {
@@ -186,21 +181,7 @@ export const HallOfFameList = () => {
                 ease: 'easeOut',
               }}
               whileHover={{ y: -5, scale: 1.02 }}
-              onClick={(e) => {
-                // Sprawdź czy kliknięto w przycisk "Przeczytaj moją relację"
-                const target = e.target as HTMLElement;
-                if (target.closest('[data-story-link]')) {
-                  return; // Nie zwijaj kafelka jeśli kliknięto w link do relacji
-                }
-                // Kafelek pierwszego zdobywcy (Zdobywcy Korony Sudetów) zawsze pozostaje rozwinięty
-                if (completion.isFirstCompleter) {
-                  return; // Nie pozwól na zwinięcie kafelka pierwszego zdobywcy
-                }
-                setSelectedCompletion(
-                  selectedCompletion === completion.id ? null : completion.id
-                );
-              }}
-              className="group relative cursor-pointer overflow-hidden rounded-2xl border border-gold-200/60 bg-gradient-to-br from-cream via-white to-gold-50/50 p-8 shadow-lg transition-all duration-300 hover:border-gold-300/80 hover:shadow-xl"
+              className="group relative overflow-hidden rounded-2xl border border-gold-200/60 bg-gradient-to-br from-cream via-white to-gold-50/50 p-8 shadow-lg transition-all duration-300 hover:border-gold-300/80 hover:shadow-xl"
             >
               {/* Rank Badge - dynamiczny ranking zależny od sortowania */}
               <div
@@ -350,33 +331,31 @@ export const HallOfFameList = () => {
                   </p>
 
                   {/* Expanded Details */}
-                  {selectedCompletion === completion.id && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      className="mt-4 border-t border-forest-200 pt-4"
-                    >
-                      <div className="grid gap-4 text-sm md:grid-cols-2">
-                        <div>
-                          <span className="font-medium text-mountain-500">
-                            {t('favoriteSection')}:
-                          </span>
-                          <p className="mt-1 text-sm leading-relaxed text-mountain-600 text-justify italic">
-                            {t(`mockData.${completion.id}.favoriteSection`)}
-                          </p>
-                        </div>
-                        <div>
-                          <span className="font-medium text-mountain-500">
-                            {t('hardestSection')}:
-                          </span>
-                          <p className="mt-1 text-sm leading-relaxed text-mountain-600 text-justify italic">
-                            {t(`mockData.${completion.id}.hardestSection`)}
-                          </p>
-                        </div>
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="mt-4 border-t border-forest-200 pt-4"
+                  >
+                    <div className="grid gap-4 text-sm md:grid-cols-2">
+                      <div>
+                        <span className="font-medium text-mountain-500">
+                          {t('favoriteSection')}:
+                        </span>
+                        <p className="mt-1 text-sm leading-relaxed text-mountain-600 text-justify italic">
+                          {t(`mockData.${completion.id}.favoriteSection`)}
+                        </p>
                       </div>
-                    </motion.div>
-                  )}
+                      <div>
+                        <span className="font-medium text-mountain-500">
+                          {t('hardestSection')}:
+                        </span>
+                        <p className="mt-1 text-sm leading-relaxed text-mountain-600 text-justify italic">
+                          {t(`mockData.${completion.id}.hardestSection`)}
+                        </p>
+                      </div>
+                    </div>
+                  </motion.div>
                 </div>
               </div>
 
